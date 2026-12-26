@@ -16,16 +16,6 @@ export class EntityService extends EntityServiceBase<Entity> {
         return await updateWithAttachments(this.config.api, item, async () => await super.update(item))
     }
 
-    protected override prepareItem(item: Entity): Entity {
-        item.addresses = item.addresses?.filter((x) => !x._deleted)
-        item.contactData = item.contactData?.filter((x) => !x._deleted)
-        item.labels = item.labels?.filter((x) => !x._deleted)
-        item.interventionTypes = item.interventionTypes?.filter((x) => !x._deleted)
-        item.attachments = item.attachments?.filter((x) => !x._deleted)
-
-        return super.prepareItem(item)
-    }
-
     override toEntity(item: object): Entity {
         return item instanceof Entity ? item : Object.assign(this.createInstance(Entity as new () => Entity), item || {})
     }
